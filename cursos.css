@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  padding: 30px;
+}
+
+.contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#estado {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.lista-cursos {
+  display: grid;
+  gap: 16px;
+}
+
+.curso {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.curso h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.curso p {
+  font-size: 16px;
+  color: #555;
+}
+
+.error {
+  color: crimson;
+  font-weight: bold;
+}
