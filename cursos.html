@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de cursos</title>
+  <title>Cursos</title>
   <link rel="stylesheet" href="cursos.css" />
 </head>
 <body>
   <main class="contenedor">
     <h1>Lista de cursos</h1>
-    
-    <p id="estado">Cargando...</p>
-    
+
+    <p id="estado">Cargando cursos...</p>
+
     <section id="lista-cursos" class="lista-cursos"></section>
+
+    <section id="detalle-curso" class="detalle-curso">
+      <h2>Detalle del curso</h2>
+      <p id="mensaje-detalle">Haz clic en un curso para ver sus alumnos.</p>
+      <div id="contenido-detalle"></div>
+    </section>
   </main>
 
   <script src="cursos.js"></script>

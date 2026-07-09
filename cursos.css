@@ -12,7 +12,7 @@ body {
 }
 
 .contenedor {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -30,6 +30,7 @@ h1 {
 .lista-cursos {
   display: grid;
   gap: 16px;
+  margin-bottom: 32px;
 }
 
 .curso {
@@ -46,8 +47,47 @@ h1 {
 }
 
 .curso p {
-  font-size: 16px;
+  margin-bottom: 12px;
   color: #555;
+}
+
+.curso button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.curso button:hover {
+  background-color: #1d4ed8;
+}
+
+.detalle-curso {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.detalle-curso h2 {
+  margin-bottom: 12px;
+}
+
+#mensaje-detalle {
+  margin-bottom: 12px;
+  color: #666;
+}
+
+.alumno {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.alumno:last-child {
+  border-bottom: none;
 }
 
 .error {
