@@ -1,43 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consumo de API con Fetch</title>
-  <link rel="stylesheet" href="cursos.css" />
-</head>
-<body>
-  <main class="contenedor">
-    <h1>Consumo de API con Fetch</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consumo de API con Fetch</title>
+    <link rel="stylesheet" href="cursos.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <h1>Consumo de API con Fetch</h1>
 
-    <!-- EJERCICIO 1 Y 2 -->
-    <section class="bloque">
-      <h2>Lista de cursos</h2>
-      <p id="estado">Cargando cursos...</p>
-      <section id="lista-cursos" class="lista-cursos"></section>
-    </section>
+      <!-- EJERCICIO 1 Y 2 -->
+      <section class="bloque">
+        <h2>Lista de cursos</h2>
+        <p id="estado">Cargando cursos...</p>
+        <section id="lista-cursos" class="lista-cursos"></section>
+      </section>
 
-    <section id="detalle-curso" class="bloque">
-      <h2>Detalle del curso</h2>
-      <p id="mensaje-detalle">Haz clic en un curso para ver sus alumnos.</p>
-      <div id="contenido-detalle"></div>
-    </section>
+      <section id="detalle-curso" class="bloque">
+        <h2>Detalle del curso</h2>
+        <p id="mensaje-detalle">Haz clic en un curso para ver sus alumnos.</p>
+        <div id="contenido-detalle"></div>
+      </section>
 
-    <!-- EJERCICIO 3 -->
-    <section class="bloque">
-      <h2>Solo alumnos de un curso</h2>
+      <!-- EJERCICIO 3 -->
+      <section class="bloque">
+        <h2>Solo alumnos de un curso</h2>
 
-      <label for="cursoId">Ingresa el ID del curso:</label>
-      <input type="number" id="cursoId" min="1" placeholder="Ej: 3" />
+        <label for="cursoId">Ingresa el ID del curso:</label>
+        <input type="number" id="cursoId" min="1" placeholder="Ej: 3" />
 
-      <button id="btnBuscarAlumnos">Buscar alumnos</button>
+        <button id="btnBuscarAlumnos">Buscar alumnos</button>
 
-      <p id="estado-alumnos"></p>
-      <p id="cantidad-alumnos"></p>
-      <div id="lista-alumnos-curso"></div>
-    </section>
-  </main>
+        <p id="estado-alumnos"></p>
+        <p id="cantidad-alumnos"></p>
+        <div id="lista-alumnos-curso"></div>
+      </section>
 
-  <script src="cursos.js"></script>
-</body>
+      <!-- EJERCICIO 4 -->
+      <section class="bloque">
+        <h2>Tabla de todos los alumnos</h2>
+
+        <p id="estado-tabla">Cargando alumnos...</p>
+        <p>Total: <span id="total">0</span></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Edad</th>
+              <th>Curso</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="cursos.js"></script>
+  </body>
 </html>

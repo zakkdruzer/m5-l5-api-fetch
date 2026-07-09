@@ -172,7 +172,62 @@ async function cargarAlumnosCurso() {
 }
 
 // ========================================
+// SELECTORES EJERCICIO 4
+// ========================================
+
+const estadoTabla = document.getElementById("estado-tabla");
+const total = document.getElementById("total");
+const cuerpo = document.getElementById("cuerpo");
+
+// ========================================
+// EJERCICIO 4 - TABLA DE TODOS LOS ALUMNOS
+// ========================================
+
+async function cargarTablaAlumnos() {
+  try {
+    estadoTabla.textContent = "Cargando alumnos...";
+    cuerpo.innerHTML = "";
+    total.textContent = "0";
+
+    const response = await fetch(`${API_URL}/api/alumnos`, {
+      headers: {
+        "x-api-key": API_KEY
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("No se pudieron cargar los alumnos");
+    }
+
+    const alumnos = await response.json();
+
+    await esperar(2000);
+
+    estadoTabla.textContent = "";
+    total.textContent = alumnos.length;
+
+    alumnos.forEach((alumno) => {
+      const fila = document.createElement("tr");
+
+      fila.innerHTML = `
+        <td>${alumno.nombre}</td>
+        <td>${alumno.apellido}</td>
+        <td>${alumno.edad}</td>
+        <td>${alumno.cursoNombre}</td>
+      `;
+
+      cuerpo.appendChild(fila);
+    });
+  } catch (error) {
+    estadoTabla.textContent = "Error al cargar la tabla de alumnos.";
+    estadoTabla.classList.add("error");
+    console.error(error);
+  }
+}
+
+// ========================================
 // INICIO
 // ========================================
 
 cargarCursosConBoton();
+cargarTablaAlumnos();

@@ -97,3 +97,33 @@ input {
   color: crimson;
   font-weight: bold;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #2563eb;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#estado-tabla {
+  margin-bottom: 10px;
+}
+
+#total {
+  font-weight: bold;
+}
