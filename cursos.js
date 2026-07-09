@@ -7,6 +7,12 @@ const listaCursos = document.getElementById("lista-cursos");
 const mensajeDetalle = document.getElementById("mensaje-detalle");
 const contenidoDetalle = document.getElementById("contenido-detalle");
 
+const inputCursoId = document.getElementById("cursoId");
+const btnBuscarAlumnos = document.getElementById("btnBuscarAlumnos");
+const estadoAlumnos = document.getElementById("estado-alumnos");
+const cantidadAlumnos = document.getElementById("cantidad-alumnos");
+const listaAlumnosCurso = document.getElementById("lista-alumnos-curso");
+
 const API_URL = "http://localhost:4100";
 const API_KEY = "f298793d-7c0b-42c9-be21-e6ab00934f5d";
 
@@ -15,50 +21,7 @@ function esperar(ms) {
 }
 
 // ========================================
-// EJERCICIO 1 - LISTA DE CURSOS
-// ========================================
-
-async function obtenerCursos() {
-  try {
-    estado.textContent = "Cargando cursos...";
-    listaCursos.innerHTML = "";
-
-    const response = await fetch(`${API_URL}/api/cursos`, {
-      headers: {
-        "x-api-key": API_KEY
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error("No se pudieron obtener los cursos");
-    }
-
-    const cursos = await response.json();
-
-    await esperar(2000);
-
-    estado.textContent = "";
-
-    cursos.forEach((curso) => {
-      const tarjeta = document.createElement("article");
-      tarjeta.classList.add("curso");
-
-      tarjeta.innerHTML = `
-        <h2>${curso.nombre}</h2>
-        <p>Cantidad de alumnos: ${curso.cantidadAlumnos}</p>
-      `;
-
-      listaCursos.appendChild(tarjeta);
-    });
-  } catch (error) {
-    estado.textContent = "Error al cargar los cursos.";
-    estado.classList.add("error");
-    console.error(error);
-  }
-}
-
-// ========================================
-// EJERCICIO 2 - DETALLE DE UN CURSO
+// EJERCICIO 1 Y 2
 // ========================================
 
 async function cargarCursosConBoton() {
@@ -150,8 +113,66 @@ async function cargarDetalleCurso(id) {
 }
 
 // ========================================
-// ELIGE QUÉ EJERCICIO EJECUTAR
+// EJERCICIO 3
 // ========================================
 
-// obtenerCursos(); // Ejercicio 1
-cargarCursosConBoton(); // Ejercicio 2
+btnBuscarAlumnos.addEventListener("click", cargarAlumnosCurso);
+
+async function cargarAlumnosCurso() {
+  const id = inputCursoId.value.trim();
+
+  if (id === "") {
+    estadoAlumnos.textContent = "Por favor, escribe un ID de curso.";
+    estadoAlumnos.classList.add("error");
+    cantidadAlumnos.textContent = "";
+    listaAlumnosCurso.innerHTML = "";
+    return;
+  }
+
+  try {
+    estadoAlumnos.classList.remove("error");
+    estadoAlumnos.textContent = "Cargando alumnos...";
+    cantidadAlumnos.textContent = "";
+    listaAlumnosCurso.innerHTML = "";
+
+    const response = await fetch(`${API_URL}/api/cursos/${id}/alumnos`, {
+      headers: {
+        "x-api-key": API_KEY
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("No se pudieron obtener los alumnos");
+    }
+
+    const alumnos = await response.json();
+
+    await esperar(2000);
+
+    estadoAlumnos.textContent = "";
+    cantidadAlumnos.textContent = `Cantidad de alumnos: ${alumnos.length}`;
+
+    alumnos.forEach((alumno) => {
+      const div = document.createElement("div");
+      div.classList.add("alumno");
+
+      div.innerHTML = `
+        <strong>${alumno.nombre} ${alumno.apellido}</strong> - Edad: ${alumno.edad}
+      `;
+
+      listaAlumnosCurso.appendChild(div);
+    });
+  } catch (error) {
+    estadoAlumnos.textContent = "Error al cargar los alumnos del curso.";
+    estadoAlumnos.classList.add("error");
+    cantidadAlumnos.textContent = "";
+    listaAlumnosCurso.innerHTML = "";
+    console.error(error);
+  }
+}
+
+// ========================================
+// INICIO
+// ========================================
+
+cargarCursosConBoton();
