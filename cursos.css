@@ -127,3 +127,20 @@ tr:nth-child(even) {
 #total {
   font-weight: bold;
 }
+
+#ficha-alumno {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+#ficha-alumno p {
+  margin-bottom: 8px;
+}
+
+#mensaje-alumno {
+  margin-top: 12px;
+  font-weight: bold;
+}

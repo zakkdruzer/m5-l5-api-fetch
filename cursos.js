@@ -226,6 +226,72 @@ async function cargarTablaAlumnos() {
 }
 
 // ========================================
+// SELECTORES EJERCICIO 5
+// ========================================
+
+const alumnoIdInput = document.getElementById("alumnoId");
+const btnBuscarAlumno = document.getElementById("btnBuscarAlumno");
+const mensajeAlumno = document.getElementById("mensaje-alumno");
+const fichaAlumno = document.getElementById("ficha-alumno");
+
+// ========================================
+// EJERCICIO 5 - FICHA DE UN ALUMNO
+// ========================================
+
+btnBuscarAlumno.addEventListener("click", cargarFichaAlumno);
+
+async function cargarFichaAlumno() {
+  const id = alumnoIdInput.value.trim();
+
+  if (id === "") {
+    mensajeAlumno.textContent = "Por favor, escribe un ID de alumno.";
+    mensajeAlumno.classList.add("error");
+    fichaAlumno.innerHTML = "";
+    return;
+  }
+
+  try {
+    mensajeAlumno.classList.remove("error");
+    mensajeAlumno.textContent = "Cargando alumno...";
+    fichaAlumno.innerHTML = "";
+
+    const response = await fetch(`${API_URL}/api/alumnos/${id}`, {
+      headers: {
+        "x-api-key": API_KEY
+      }
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        mensajeAlumno.textContent = "Alumno no encontrado.";
+        fichaAlumno.innerHTML = "";
+        return;
+      }
+
+      throw new Error("Error al obtener el alumno");
+    }
+
+    const alumno = await response.json();
+
+    await esperar(2000);
+
+    mensajeAlumno.textContent = "";
+
+    fichaAlumno.innerHTML = `
+      <p><strong>Nombre:</strong> ${alumno.nombre}</p>
+      <p><strong>Apellido:</strong> ${alumno.apellido}</p>
+      <p><strong>Edad:</strong> ${alumno.edad}</p>
+      <p><strong>Curso:</strong> ${alumno.cursoNombre}</p>
+    `;
+  } catch (error) {
+    mensajeAlumno.textContent = "Ocurrió un error al cargar la ficha del alumno.";
+    mensajeAlumno.classList.add("error");
+    fichaAlumno.innerHTML = "";
+    console.error(error);
+  }
+}
+
+// ========================================
 // INICIO
 // ========================================
 
